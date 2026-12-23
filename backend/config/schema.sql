@@ -1,0 +1,48 @@
+CREATE TABLE IF NOT EXISTS users (
+  id VARCHAR(64) PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(320) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS oauth_credentials (
+  user_id VARCHAR(64) PRIMARY KEY REFERENCES users(id),
+  credentials TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  id VARCHAR(128) PRIMARY KEY,
+  data TEXT NOT NULL,
+  expires BIGINT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS conversations (
+  id VARCHAR(64) PRIMARY KEY,
+  user_id VARCHAR(64) NOT NULL,
+  title VARCHAR(180) NOT NULL,
+  updated BIGINT NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS messages (
+  id VARCHAR(64) PRIMARY KEY,
+  chat_id VARCHAR(64) NOT NULL,
+  role VARCHAR(16) NOT NULL,
+  content MEDIUMTEXT NOT NULL,
+  created BIGINT NOT NULL,
+  FOREIGN KEY (chat_id) REFERENCES conversations(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS pending_actions (
+  id VARCHAR(64) PRIMARY KEY,
+  message_id VARCHAR(64) NOT NULL,
+  user_id VARCHAR(64) NOT NULL,
+  kind VARCHAR(20) NOT NULL,
+  details TEXT NOT NULL,
+  status VARCHAR(24) NOT NULL,
+  result TEXT,
+  created BIGINT NOT NULL,
+  FOREIGN KEY (message_id) REFERENCES messages(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS execution_logs (
+  id VARCHAR(64) PRIMARY KEY,
+  user_id VARCHAR(64) NOT NULL,
+  action_id VARCHAR(64) NOT NULL,
+  kind VARCHAR(20) NOT NULL,
+  status VARCHAR(24) NOT NULL,
+  created BIGINT NOT NULL
+);

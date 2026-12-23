@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+client_secret*.json
+credentials.json
+token.json
+*.log
