@@ -6,6 +6,12 @@ Karyon is a chat app for Google Workspace. You can ask it to read a project trac
 
 This is a practice project developed with AI assistance. It runs locally and connects to your Google account.
 
+## Demo
+
+[![Karyon previews a Google Task and saves it after approval. Click to watch the full demo.](karyon-preview.gif)](https://drive.google.com/file/d/1dd30ITj0IWk57LwIzSWDp9oYkr-bRTNH/view?usp=sharing)
+
+[Watch the full demo on Google Drive](https://drive.google.com/file/d/1dd30ITj0IWk57LwIzSWDp9oYkr-bRTNH/view?usp=sharing)
+
 ## Features and example prompts
 
 | What to try | Message | Expected result |
